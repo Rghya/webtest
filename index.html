@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Fluffy</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Irish+Grover&family=Gloria+Hallelujah&family=Inria+Serif&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <div class="hearts"></div>
+  <canvas id="fireworks"></canvas>
+  <!-- Background -->
+  <div class="bg-overlay"></div>
+
+
+
+
+  <!-- ===== HOME PAGE ===== -->
+  <section id="homePage" class="page">
+
+    
+
+
+
+    <div class="timer glass" id="timer">
+      Time Left : 
+    </div>
+    
+    <h1 class="heading">
+      APP KYA CHOOSE <br>
+      KARNA CHAHATE HO??
+    </h1>
+
+    <div class="buttons">
+      <button class="glass" onclick="showNote()">AJJ KA NOTE</button>
+      <button class="glass" onclick="showSpecial()">AJJ KA SPECIAL</button>
+      <button class="glass">KHAAS OPTIONS</button>
+    </div>
+  </section>
+
+  <!-- ===== NOTE PAGE ===== -->
+  <section id="notePage" class="page hidden">
+    <h1 class="heading">AJJ KA NOTE</h1>
+
+    <div class="note glass" id="dailyNote">
+      Loading today’s note…
+    </div>
+
+    <br>
+    <button class="glass back-btn" onclick="showHome()">← Back</button>
+  </section>
+
+  <!-- ===== SPECIAL PAGE ===== -->
+  <section id="specialPage" class="page hidden">
+    <h1 class="heading">AJJ KA SPECIAL</h1>
+    
+    <div class="streak glass" id="streakBox">🔥 Streak: 0 days</div>
+    
+    <div class="special glass">
+    
+      <div class="special-card" onclick="unlock(this,'historyCard')">
+        <h3>🎉 Today’s Event</h3>
+        <p id="specialEvent" class="hidden-card"></p>
+      </div>
+    
+      <div id="historyCard" class="special-card locked" onclick="unlock(this,'challengeCard')">
+        <h3>📅 On This Day</h3>
+        <p id="specialHistory" class="hidden-card"></p>
+      </div>
+    
+      <div id="challengeCard" class="special-card locked">
+        <h3>🌟 Today’s Challenge</h3>
+        <p id="specialChallenge"></p>
+        <button class="glass done-btn" onclick="markDone()">Mark as Done</button>
+        <p class="done-text hidden">✅ Completed</p>
+      </div>
+    
+      <div class="reactions locked" id="reactionBox">
+        <button onclick="react('love')">❤️</button>
+        <button onclick="react('fire')">🔥</button>
+        <button onclick="react('meh')">😴</button>
+      </div>
+    
+    </div>
+  
+    <button class="glass back-btn" onclick="showHome()">← Back</button>
+  </section>
+
+
+  <!-- ===== STICKY MUSIC BAR ===== -->
+  <div id="musicBar" class="glass">
+    <iframe
+      id="spotifyEmbed"
+      width="100%"
+      height="80"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

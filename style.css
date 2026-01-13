@@ -1,0 +1,345 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+::-webkit-scrollbar-thumb {
+  background: red !important;
+}
+
+:root {
+  --peach-dark: #a63a6f;
+}
+
+/* Body */
+body {
+  min-height: 100vh;
+  background: #ffd6e7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y:auto;
+}
+
+/* Background */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: url(./assets/bg.png) repeat;
+    opacity: 0.5;
+    z-index: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 140% 160%;
+}
+
+/* Pages */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 40px 20px 140px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Heading */
+.heading {
+  font-family: 'Irish Grover', cursive;
+  color: var(--peach-dark);
+  font-size: clamp(30px, 4vw, 38px);
+  margin-bottom: 40px;
+}
+
+.timer {
+  font-family: 'Inria Serif', serif;
+  font-weight: 500;
+  color: var(--peach-dark);
+  font-size: clamp(16px, 2.4vw, 20px);
+  padding: 14px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 22px;
+}
+
+
+/* Glass */
+.glass {
+  background: rgb(255 133 133 / 30%);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* Buttons */
+.buttons button,
+.back-btn {
+  width: min(90vw, 420px);
+  padding: 18px;
+  margin: 12px auto;
+  display: block;
+  font-family: 'Gloria Hallelujah', cursive;
+  font-size: 18px;
+  color: var(--peach-dark);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.buttons button:active,
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+/* Note box */
+.note {
+  width: min(90vw, 520px);
+  margin: 0 auto;
+  padding: 20px;
+  color: var(--peach-dark);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.special{
+  width:min(90vw,520px);
+  margin:auto;
+  padding:20px;
+  color:#a63a6f;
+}
+
+.special-card{
+  background:rgba(255,255,255,.35);
+  padding:14px;
+  margin:12px 0;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.25s;
+}
+.special-card:hover{
+  transform:translateY(-4px) scale(1.02);
+}
+
+.hidden-card{display:none;margin-top:8px}
+.special-card.active .hidden-card{display:block}
+
+.locked{
+  opacity:.3;
+  pointer-events:none;
+}
+
+.reactions{
+  display:flex;
+  justify-content:space-around;
+  margin-top:14px;
+}
+
+.reactions button{
+  font-size:24px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+.active-reaction{
+  transform:scale(1.4);
+}
+
+.done-text{color:green;margin-top:6px}
+
+.streak{
+  margin-bottom:16px;
+  padding:10px;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+/* ===== RAINING HEARTS ===== */
+.hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  top: -10%;
+  font-size: 22px;
+  color: rgba(255, 70, 120, 0.7);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+
+/* ===== SPECIAL CARD ===== */
+/* 
+.special {
+  width: min(90vw, 520px);
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--peach-dark);
+  text-align: center;
+} */
+
+.special-emoji {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.special-title {
+  font-family: 'Irish Grover', cursive;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.special-desc {
+  font-family: 'Inria Serif', serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.special-challenge {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.4);
+  font-size: 15px;
+}
+
+
+.special-card {
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.35);
+  cursor: pointer;
+}
+
+.hidden-card {
+  display: none;
+  margin-top: 8px;
+}
+
+.special-card.active .hidden-card {
+  display: block;
+}
+
+.done-btn {
+  margin-top: 8px;
+}
+
+.done-text {
+  margin-top: 6px;
+  color: green;
+}
+
+.reactions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 14px;
+}
+
+.reactions button {
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* Note box */
+.special {
+  width: max(90vw, 520px);
+  margin: 0 auto;
+  padding: 20px;
+  color: var(--peach-dark);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+
+
+/* ===== MUSIC BAR ===== */
+#musicBar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 520px);
+  padding: 8px;
+  z-index: 999;
+}
+    
+
+
+/* ===== CUSTOM SCROLLBAR (THEME MATCHED) ===== */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff7aa2 #ffe1ec;
+}
+
+/* Chrome / Edge / Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(
+    180deg,
+    #ffe1ec,
+    #ffd6e7
+  );
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #ff7aa29d,
+    #a63a6ea9
+  );
+  border-radius: 20px;
+  border: 2px solid #ffe1ec;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #ff5f92,
+    #8f2f5c
+  );
+}
+
+/* Hide horizontal scrollbar */
+::-webkit-scrollbar-horizontal {
+  display: none;
+}
